@@ -1,0 +1,59 @@
+{
+ "features": [
+  "s5",
+  "s9",
+  "s187",
+  "s188",
+  "s193",
+  "s194",
+  "s197",
+  "s198",
+  "s199",
+  "s241",
+  "s5_d7",
+  "s187_d7",
+  "s188_d7",
+  "s197_d7",
+  "s198_d7",
+  "s199_d7",
+  "s5_d30",
+  "s187_d30",
+  "s188_d30",
+  "s197_d30",
+  "s198_d30",
+  "s199_d30",
+  "s5_max30",
+  "s187_max30",
+  "s188_max30",
+  "s197_max30",
+  "s198_max30",
+  "s199_max30",
+  "n_critical_nonzero",
+  "days_observed",
+  "capacity_tb",
+  "age_days"
+ ],
+ "threshold": 0.10445139923191123,
+ "horizon_days": 30,
+ "lead_days": 14,
+ "test_drive_level": {
+  "alerts": 74,
+  "precision": 0.14864864864864866,
+  "precision@14": 0.05405405405405406,
+  "failing_drives": 47,
+  "recall@14": 0.0851063829787234,
+  "caught@14": 4
+ },
+ "baseline_drive_level": {
+  "alerts": 1654,
+  "precision": 0.014510278113663845,
+  "precision@14": 0.006045949214026602,
+  "failing_drives": 47,
+  "recall@14": 0.2127659574468085,
+  "caught@14": 10
+ },
+ "pr_auc_test": {
+  "lightgbm": 0.05495054836600112,
+  "smart_threshold": 0.05142357204114545
+ }
+}

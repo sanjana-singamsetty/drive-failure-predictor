@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive failure risk (Backblaze, LightGBM)</title>
+<style>
+:root{--bg:#1b1d1f;--panel:#26292c;--fg:#eceae4;--mut:#a3a19b;--haz:#ffcc00;--bad:#ff5a4e;--ok:#56d364}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{margin:0 0 6px}p{color:var(--mut)}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid #34383c;text-align:left}
+input{width:100%;background:#16181a;color:var(--fg);border:1px solid #3a3f44;border-radius:4px;padding:5px}
+.out{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}.card{background:var(--panel);border-left:4px solid var(--haz);padding:12px 16px;border-radius:6px;min-width:180px}
+.big{font-size:1.8rem;font-variant-numeric:tabular-nums}.bad{color:var(--bad)}.ok{color:var(--ok)}
+button{background:var(--haz);color:#111;border:0;border-radius:4px;padding:6px 12px;font-weight:600;cursor:pointer;margin-right:8px}
+</style>
+</head>
+<body><main>
+<h1>Will this drive fail in the next 30 days?</h1>
+<p>LightGBM trained on a year of Backblaze drive stats (5% sample of drives), exported to ONNX and run in your browser.
+The alert threshold was chosen on a validation quarter; the numbers below the form are the measured test-quarter results.</p>
+<p><button id="ex-bad" type="button">Example: growing reallocated sectors</button><button id="ex-ok" type="button">Example: healthy drive</button></p>
+<table><thead><tr><th>SMART attribute (raw)</th><th>today</th><th>7 days ago</th><th>30 days ago</th><th>max in last 30 days</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Other: capacity (TB) <input id="cap" type="number" value="16" style="width:90px;display:inline-block"> · days of history <input id="days" type="number" value="200" style="width:90px;display:inline-block"></p>
+<div class="out"><div class="card"><div>model score</div><div class="big" id="score">–</div></div>
+<div class="card"><div>alert threshold</div><div class="big" id="th">–</div></div>
+<div class="card"><div>decision</div><div class="big" id="dec">–</div></div></div>
+<h2>Measured on the test quarter (Q3 2026)</h2>
+<table id="res"><thead><tr><th>system</th><th>alerted drives</th><th>precision@14</th><th>recall@14</th><th>PR-AUC</th></tr></thead><tbody></tbody></table>
+<p>Score is a ranking score from a class-weighted model, not a calibrated probability. Code and full report:
+<a style="color:var(--haz)" href="https://github.com/sanjana-singamsetty/drive-failure-predictor">github.com/sanjana-singamsetty/drive-failure-predictor</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+const ATTR={5:"5 reallocated sectors",9:"9 power-on hours",187:"187 uncorrectable errors",188:"188 command timeouts",193:"193 load cycles",194:"194 temperature °C",197:"197 pending sectors",198:"198 offline uncorrectable",199:"199 CRC errors",241:"241 LBAs written"};
+const SMART=[5,9,187,188,193,194,197,198,199,241], TREND=[5,187,188,197,198,199], CRIT=[5,187,188,197,198];
+const rows=document.getElementById("rows");
+SMART.forEach(i=>{const t=TREND.includes(i);rows.insertAdjacentHTML("beforeend",`<tr><td>${ATTR[i]}</td><td><input id="v${i}" type="number" value="0"></td>`+
+ (t?`<td><input id="p7_${i}" type="number" value="0"></td><td><input id="p30_${i}" type="number" value="0"></td><td><input id="m${i}" type="number" value="0"></td>`:"<td></td><td></td><td></td>")+"</tr>");});
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+function set(vals){for(const[k,x]of Object.entries(vals))document.getElementById(k).value=x;go();}
+document.getElementById("ex-bad").onclick=()=>set({v5:120,p7_5:40,p30_5:0,m5:120,v197:16,p7_197:8,p30_197:0,m197:16,v9:30000,v194:38});
+document.getElementById("ex-ok").onclick=()=>set({v5:0,p7_5:0,p30_5:0,m5:0,v197:0,p7_197:0,p30_197:0,m197:0,v9:20000,v194:33});
+let sess,meta;
+async function go(){
+  if(!sess)return;
+  const f={};SMART.forEach(i=>f["s"+i]=v("v"+i));
+  TREND.forEach(i=>{f[`s${i}_d7`]=v("v"+i)-v("p7_"+i);f[`s${i}_d30`]=v("v"+i)-v("p30_"+i);f[`s${i}_max30`]=Math.max(v("m"+i),v("v"+i));});
+  f.n_critical_nonzero=CRIT.filter(i=>v("v"+i)>0).length;f.days_observed=v("days");f.capacity_tb=v("cap");f.age_days=v("v9")/24;
+  const x=new Float32Array(meta.features.map(k=>f[k]));
+  const o=await sess.run({X:new ort.Tensor("float32",x,[1,x.length])});
+  const p=o[sess.outputNames[1]].data[1];
+  document.getElementById("score").textContent=p.toFixed(4);
+  const a=p>=meta.threshold,d=document.getElementById("dec");d.textContent=a?"ALERT":"no alert";d.className="big "+(a?"bad":"ok");
+}
+(async()=>{
+  meta=await (await fetch("model_meta.json")).json();
+  sess=await ort.InferenceSession.create("drive_risk.onnx",{executionProviders:["wasm"]});
+  document.getElementById("th").textContent=meta.threshold.toFixed(4);
+  const fmt=x=>x==null?"–":x.toFixed(3),tb=document.querySelector("#res tbody");
+  [["SMART-threshold rule",meta.baseline_drive_level,meta.pr_auc_test.smart_threshold],["LightGBM",meta.test_drive_level,meta.pr_auc_test.lightgbm]].forEach(([n,r,pa])=>
+    tb.insertAdjacentHTML("beforeend",`<tr><td>${n}</td><td>${r.alerts}</td><td>${fmt(r["precision@14"])}</td><td>${fmt(r["recall@14"])}</td><td>${fmt(pa)}</td></tr>`));
+  document.querySelectorAll("input").forEach(e=>e.addEventListener("input",go));go();
+})();
+</script>
+</body></html>

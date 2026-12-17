@@ -1,0 +1,716 @@
+{
+ "data": {
+  "quarters": [
+   "Q1_2026.csv.gz",
+   "Q2_2026.csv.gz",
+   "Q3_2026.csv.gz",
+   "Q4_2025.csv.gz"
+  ],
+  "rows": 6304509,
+  "drives": 19039,
+  "sample": "5% of drives by crc32(serial) % 1000 < 50",
+  "rows_per_split": {
+   "train": 2543328,
+   "val": 1058998,
+   "test": 1104879
+  },
+  "positives_per_split": {
+   "train": 2218,
+   "val": 1274,
+   "test": 1011
+  }
+ },
+ "model": {
+  "chosen": {
+   "pos_weight": "1",
+   "n_estimators": 100
+  },
+  "grid_val": [
+   {
+    "pos_weight": "1",
+    "n_estimators": 100,
+    "val_pr_auc": 0.08401313879417191
+   },
+   {
+    "pos_weight": "1",
+    "n_estimators": 300,
+    "val_pr_auc": 0.07573369599559227
+   },
+   {
+    "pos_weight": "10",
+    "n_estimators": 100,
+    "val_pr_auc": 0.04112014447159757
+   },
+   {
+    "pos_weight": "10",
+    "n_estimators": 300,
+    "val_pr_auc": 0.04110884142096308
+   },
+   {
+    "pos_weight": "sqrt",
+    "n_estimators": 100,
+    "val_pr_auc": 0.034584762324359475
+   },
+   {
+    "pos_weight": "sqrt",
+    "n_estimators": 300,
+    "val_pr_auc": 0.0275443928372713
+   },
+   {
+    "pos_weight": "balanced",
+    "n_estimators": 100,
+    "val_pr_auc": 0.007507454869677155
+   },
+   {
+    "pos_weight": "balanced",
+    "n_estimators": 300,
+    "val_pr_auc": 0.010743105501760825
+   }
+  ],
+  "scale_pos_weight": 1.0,
+  "threshold": 0.10445139923191123,
+  "features": [
+   "s5",
+   "s9",
+   "s187",
+   "s188",
+   "s193",
+   "s194",
+   "s197",
+   "s198",
+   "s199",
+   "s241",
+   "s5_d7",
+   "s187_d7",
+   "s188_d7",
+   "s197_d7",
+   "s198_d7",
+   "s199_d7",
+   "s5_d30",
+   "s187_d30",
+   "s188_d30",
+   "s197_d30",
+   "s198_d30",
+   "s199_d30",
+   "s5_max30",
+   "s187_max30",
+   "s188_max30",
+   "s197_max30",
+   "s198_max30",
+   "s199_max30",
+   "n_critical_nonzero",
+   "days_observed",
+   "capacity_tb",
+   "age_days"
+  ],
+  "importance": {
+   "s5": 52,
+   "s9": 183,
+   "s187": 40,
+   "s188": 17,
+   "s193": 274,
+   "s194": 108,
+   "s197": 38,
+   "s198": 24,
+   "s199": 12,
+   "s241": 132,
+   "s5_d7": 6,
+   "s187_d7": 9,
+   "s188_d7": 3,
+   "s197_d7": 23,
+   "s198_d7": 11,
+   "s199_d7": 0,
+   "s5_d30": 16,
+   "s187_d30": 20,
+   "s188_d30": 13,
+   "s197_d30": 28,
+   "s198_d30": 17,
+   "s199_d30": 0,
+   "s5_max30": 28,
+   "s187_max30": 5,
+   "s188_max30": 7,
+   "s197_max30": 88,
+   "s198_max30": 10,
+   "s199_max30": 0,
+   "n_critical_nonzero": 42,
+   "days_observed": 120,
+   "capacity_tb": 51,
+   "age_days": 23
+  }
+ },
+ "row_level": {
+  "lightgbm": {
+   "val": 0.08401313879417191,
+   "test": 0.05495054836600112
+  },
+  "smart_threshold": {
+   "val": 0.052467001984527806,
+   "test": 0.05142357204114545
+  },
+  "prevalence": {
+   "val": 0.0012030239906024374,
+   "test": 0.0009150323248066078
+  }
+ },
+ "drive_level": {
+  "lightgbm": {
+   "val": {
+    "alerts": 63,
+    "precision": 0.20634920634920634,
+    "precision@14": 0.14285714285714285,
+    "failing_drives": 62,
+    "recall@14": 0.14516129032258066,
+    "caught@14": 9
+   },
+   "test": {
+    "alerts": 74,
+    "precision": 0.14864864864864866,
+    "precision@14": 0.05405405405405406,
+    "failing_drives": 47,
+    "recall@14": 0.0851063829787234,
+    "caught@14": 4
+   }
+  },
+  "smart_threshold": {
+   "val": {
+    "alerts": 1549,
+    "precision": 0.02065848934796643,
+    "precision@14": 0.01355713363460297,
+    "failing_drives": 62,
+    "recall@14": 0.3387096774193548,
+    "caught@14": 21
+   },
+   "test": {
+    "alerts": 1654,
+    "precision": 0.014510278113663845,
+    "precision@14": 0.006045949214026602,
+    "failing_drives": 47,
+    "recall@14": 0.2127659574468085,
+    "caught@14": 10
+   }
+  }
+ },
+ "per_model": [
+  {
+   "model": "WDC WUH722222ALE6L4",
+   "drives": 2479,
+   "positive_rows": 1,
+   "pr_auc_lightgbm": 0.014705882352941176,
+   "pr_auc_smart_threshold": 0.0051813471502590676,
+   "prevalence": 6.782097974187335e-06
+  },
+  {
+   "model": "TOSHIBA MG08ACA16TA",
+   "drives": 2027,
+   "positive_rows": 128,
+   "pr_auc_lightgbm": 0.014860269308086224,
+   "pr_auc_smart_threshold": 0.007981128669937583,
+   "prevalence": 0.0010435690060005217
+  },
+  {
+   "model": "TOSHIBA MG07ACA14TA",
+   "drives": 1848,
+   "positive_rows": 31,
+   "pr_auc_lightgbm": 0.020638515493820907,
+   "pr_auc_smart_threshold": 0.028316149533339087,
+   "prevalence": 0.00027190835811207885
+  },
+  {
+   "model": "ST16000NM001G",
+   "drives": 1823,
+   "positive_rows": 73,
+   "pr_auc_lightgbm": 0.024151880834948465,
+   "pr_auc_smart_threshold": 0.033218756284536785,
+   "prevalence": 0.0006510126367795386
+  },
+  {
+   "model": "TOSHIBA MG10ACA20TE",
+   "drives": 1418,
+   "positive_rows": 31,
+   "pr_auc_lightgbm": 0.1699548375547622,
+   "pr_auc_smart_threshold": 0.14581194290315172,
+   "prevalence": 0.00038369660737935216
+  },
+  {
+   "model": "WDC WUH721816ALE6L4",
+   "drives": 1279,
+   "positive_rows": 131,
+   "pr_auc_lightgbm": 0.03910986730101602,
+   "pr_auc_smart_threshold": 0.08098661659543513,
+   "prevalence": 0.0016576613056297216
+  },
+  {
+   "model": "ST12000NM0008",
+   "drives": 914,
+   "positive_rows": 91,
+   "pr_auc_lightgbm": 0.07756875779225593,
+   "pr_auc_smart_threshold": 0.240837198009069,
+   "prevalence": 0.0016284313374610787
+  },
+  {
+   "model": "TOSHIBA MG11ACA24TE",
+   "drives": 686,
+   "positive_rows": 0
+  }
+ ],
+ "threshold_grid_val": [
+  {
+   "th": 0.001118927512367883,
+   "f1": 0.026361031518624647,
+   "alerts": 1683,
+   "precision": 0.020202020202020204,
+   "precision@14": 0.013666072489601902,
+   "failing_drives": 62,
+   "recall@14": 0.3709677419354839,
+   "caught@14": 23
+  },
+  {
+   "th": 0.0013109366834203283,
+   "f1": 0.03443328550932568,
+   "alerts": 1332,
+   "precision": 0.026276276276276277,
+   "precision@14": 0.018018018018018018,
+   "failing_drives": 62,
+   "recall@14": 0.3870967741935484,
+   "caught@14": 24
+  },
+  {
+   "th": 0.00170954443228638,
+   "f1": 0.038869257950530034,
+   "alerts": 1070,
+   "precision": 0.029906542056074768,
+   "precision@14": 0.020560747663551402,
+   "failing_drives": 62,
+   "recall@14": 0.3548387096774194,
+   "caught@14": 22
+  },
+  {
+   "th": 0.0021088701239653108,
+   "f1": 0.04313725490196079,
+   "alerts": 958,
+   "precision": 0.031315240083507306,
+   "precision@14": 0.022964509394572025,
+   "failing_drives": 62,
+   "recall@14": 0.3548387096774194,
+   "caught@14": 22
+  },
+  {
+   "th": 0.0026339814977445006,
+   "f1": 0.048458149779735685,
+   "alerts": 846,
+   "precision": 0.03664302600472813,
+   "precision@14": 0.026004728132387706,
+   "failing_drives": 62,
+   "recall@14": 0.3548387096774194,
+   "caught@14": 22
+  },
+  {
+   "th": 0.0031580607745564115,
+   "f1": 0.05370843989769821,
+   "alerts": 720,
+   "precision": 0.041666666666666664,
+   "precision@14": 0.029166666666666667,
+   "failing_drives": 62,
+   "recall@14": 0.3387096774193548,
+   "caught@14": 21
+  },
+  {
+   "th": 0.004350795928791142,
+   "f1": 0.06354009077155824,
+   "alerts": 599,
+   "precision": 0.05008347245409015,
+   "precision@14": 0.035058430717863104,
+   "failing_drives": 62,
+   "recall@14": 0.3387096774193548,
+   "caught@14": 21
+  },
+  {
+   "th": 0.006033885967576285,
+   "f1": 0.0717948717948718,
+   "alerts": 523,
+   "precision": 0.055449330783938815,
+   "precision@14": 0.040152963671128104,
+   "failing_drives": 62,
+   "recall@14": 0.3387096774193548,
+   "caught@14": 21
+  },
+  {
+   "th": 0.008141963285355939,
+   "f1": 0.07058823529411765,
+   "alerts": 448,
+   "precision": 0.06473214285714286,
+   "precision@14": 0.04017857142857143,
+   "failing_drives": 62,
+   "recall@14": 0.2903225806451613,
+   "caught@14": 18
+  },
+  {
+   "th": 0.0101829562299463,
+   "f1": 0.07640449438202247,
+   "alerts": 383,
+   "precision": 0.0731070496083551,
+   "precision@14": 0.044386422976501305,
+   "failing_drives": 62,
+   "recall@14": 0.27419354838709675,
+   "caught@14": 17
+  },
+  {
+   "th": 0.013696807737889697,
+   "f1": 0.08121827411167513,
+   "alerts": 332,
+   "precision": 0.08433734939759036,
+   "precision@14": 0.04819277108433735,
+   "failing_drives": 62,
+   "recall@14": 0.25806451612903225,
+   "caught@14": 16
+  },
+  {
+   "th": 0.01908736715132259,
+   "f1": 0.08641975308641975,
+   "alerts": 262,
+   "precision": 0.10305343511450382,
+   "precision@14": 0.05343511450381679,
+   "failing_drives": 62,
+   "recall@14": 0.22580645161290322,
+   "caught@14": 14
+  },
+  {
+   "th": 0.028788408856800278,
+   "f1": 0.11320754716981134,
+   "alerts": 203,
+   "precision": 0.1330049261083744,
+   "precision@14": 0.07389162561576355,
+   "failing_drives": 62,
+   "recall@14": 0.24193548387096775,
+   "caught@14": 15
+  },
+  {
+   "th": 0.04309948284499646,
+   "f1": 0.0970873786407767,
+   "alerts": 144,
+   "precision": 0.14583333333333334,
+   "precision@14": 0.06944444444444445,
+   "failing_drives": 62,
+   "recall@14": 0.16129032258064516,
+   "caught@14": 10
+  },
+  {
+   "th": 0.055860414050210805,
+   "f1": 0.11049723756906078,
+   "alerts": 119,
+   "precision": 0.15966386554621848,
+   "precision@14": 0.08403361344537816,
+   "failing_drives": 62,
+   "recall@14": 0.16129032258064516,
+   "caught@14": 10
+  },
+  {
+   "th": 0.06621857041953919,
+   "f1": 0.1183431952662722,
+   "alerts": 107,
+   "precision": 0.14018691588785046,
+   "precision@14": 0.09345794392523364,
+   "failing_drives": 62,
+   "recall@14": 0.16129032258064516,
+   "caught@14": 10
+  },
+  {
+   "th": 0.07750899158632506,
+   "f1": 0.130718954248366,
+   "alerts": 91,
+   "precision": 0.14285714285714285,
+   "precision@14": 0.10989010989010989,
+   "failing_drives": 62,
+   "recall@14": 0.16129032258064516,
+   "caught@14": 10
+  },
+  {
+   "th": 0.09126339809631075,
+   "f1": 0.13138686131386865,
+   "alerts": 75,
+   "precision": 0.17333333333333334,
+   "precision@14": 0.12,
+   "failing_drives": 62,
+   "recall@14": 0.14516129032258066,
+   "caught@14": 9
+  },
+  {
+   "th": 0.10445139923191123,
+   "f1": 0.144,
+   "alerts": 63,
+   "precision": 0.20634920634920634,
+   "precision@14": 0.14285714285714285,
+   "failing_drives": 62,
+   "recall@14": 0.14516129032258066,
+   "caught@14": 9
+  },
+  {
+   "th": 0.12208161093028608,
+   "f1": 0.13793103448275862,
+   "alerts": 54,
+   "precision": 0.2222222222222222,
+   "precision@14": 0.14814814814814814,
+   "failing_drives": 62,
+   "recall@14": 0.12903225806451613,
+   "caught@14": 8
+  },
+  {
+   "th": 0.1447557300438033,
+   "f1": 0.12612612612612611,
+   "alerts": 49,
+   "precision": 0.2653061224489796,
+   "precision@14": 0.14285714285714285,
+   "failing_drives": 62,
+   "recall@14": 0.11290322580645161,
+   "caught@14": 7
+  },
+  {
+   "th": 0.16786360270123743,
+   "f1": 0.10101010101010102,
+   "alerts": 37,
+   "precision": 0.2702702702702703,
+   "precision@14": 0.13513513513513514,
+   "failing_drives": 62,
+   "recall@14": 0.08064516129032258,
+   "caught@14": 5
+  },
+  {
+   "th": 0.2073307708945305,
+   "f1": 0.13043478260869568,
+   "alerts": 30,
+   "precision": 0.36666666666666664,
+   "precision@14": 0.2,
+   "failing_drives": 62,
+   "recall@14": 0.0967741935483871,
+   "caught@14": 6
+  },
+  {
+   "th": 0.23807107012406747,
+   "f1": 0.13333333333333333,
+   "alerts": 28,
+   "precision": 0.39285714285714285,
+   "precision@14": 0.21428571428571427,
+   "failing_drives": 62,
+   "recall@14": 0.0967741935483871,
+   "caught@14": 6
+  },
+  {
+   "th": 0.29613821553445446,
+   "f1": 0.11764705882352941,
+   "alerts": 23,
+   "precision": 0.34782608695652173,
+   "precision@14": 0.21739130434782608,
+   "failing_drives": 62,
+   "recall@14": 0.08064516129032258,
+   "caught@14": 5
+  },
+  {
+   "th": 0.31745495056208084,
+   "f1": 0.09876543209876543,
+   "alerts": 19,
+   "precision": 0.2631578947368421,
+   "precision@14": 0.21052631578947367,
+   "failing_drives": 62,
+   "recall@14": 0.06451612903225806,
+   "caught@14": 4
+  },
+  {
+   "th": 0.3555817842765127,
+   "f1": 0.10526315789473685,
+   "alerts": 14,
+   "precision": 0.2857142857142857,
+   "precision@14": 0.2857142857142857,
+   "failing_drives": 62,
+   "recall@14": 0.06451612903225806,
+   "caught@14": 4
+  },
+  {
+   "th": 0.453761847476676,
+   "f1": 0.05405405405405405,
+   "alerts": 12,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.16666666666666666,
+   "failing_drives": 62,
+   "recall@14": 0.03225806451612903,
+   "caught@14": 2
+  },
+  {
+   "th": 0.5341092603809818,
+   "f1": 0,
+   "alerts": 9,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.5759888770165907,
+   "f1": 0.028571428571428574,
+   "alerts": 8,
+   "precision": 0.375,
+   "precision@14": 0.125,
+   "failing_drives": 62,
+   "recall@14": 0.016129032258064516,
+   "caught@14": 1
+  },
+  {
+   "th": 0.6117667120056174,
+   "f1": 0,
+   "alerts": 7,
+   "precision": 0.42857142857142855,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.67257173288489,
+   "f1": 0,
+   "alerts": 5,
+   "precision": 0.4,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.7514196429391895,
+   "f1": 0,
+   "alerts": 3,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.8983673424368005,
+   "f1": 0,
+   "alerts": 3,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.9058419764024914,
+   "f1": 0,
+   "alerts": 3,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.91448251021113,
+   "f1": 0,
+   "alerts": 3,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.9192720902625637,
+   "f1": 0,
+   "alerts": 3,
+   "precision": 0.3333333333333333,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.9354134084163412,
+   "f1": 0,
+   "alerts": 2,
+   "precision": 0.5,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.9421662106026926,
+   "f1": 0,
+   "alerts": 2,
+   "precision": 0.5,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  },
+  {
+   "th": 0.9430223293580736,
+   "f1": 0,
+   "alerts": 2,
+   "precision": 0.5,
+   "precision@14": 0.0,
+   "failing_drives": 62,
+   "recall@14": 0.0,
+   "caught@14": 0
+  }
+ ],
+ "calibration_test": [
+  {
+   "mean_pred": 0.00015385677806914957,
+   "observed": 0.00027525741665817107,
+   "n": 98090
+  },
+  {
+   "mean_pred": 0.0001677638851560697,
+   "observed": 1.6376260972094853e-05,
+   "n": 122128
+  },
+  {
+   "mean_pred": 0.0001897288079608812,
+   "observed": 3.605975100741929e-05,
+   "n": 110927
+  },
+  {
+   "mean_pred": 0.00022045678328347934,
+   "observed": 0.0005510288883669672,
+   "n": 110702
+  },
+  {
+   "mean_pred": 0.00025863239633441067,
+   "observed": 0.0005645691226966043,
+   "n": 108047
+  },
+  {
+   "mean_pred": 0.0002997208993545858,
+   "observed": 0.00031701175660743075,
+   "n": 110406
+  },
+  {
+   "mean_pred": 0.0003393596629100355,
+   "observed": 0.0004273047751308621,
+   "n": 112332
+  },
+  {
+   "mean_pred": 0.00038497663171737094,
+   "observed": 0.00029661055034739385,
+   "n": 111257
+  },
+  {
+   "mean_pred": 0.0004992549175448641,
+   "observed": 0.0004488494797010113,
+   "n": 109168
+  },
+  {
+   "mean_pred": 0.006264585997909698,
+   "observed": 0.006179463790667311,
+   "n": 111822
+  }
+ ],
+ "misses": {
+  "test_failing_drives": 47,
+  "with_critical_signal": 34,
+  "without_critical_signal": 13
+ },
+ "runtime_sec": 68.3
+}
